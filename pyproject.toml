@@ -1,0 +1,58 @@
+[project]
+name = "autoresearch-kaggle-competition"
+version = "0.1.0"
+description = "Autonomous ML research for BirdCLEF+ 2026 Kaggle competition"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # ── Deep learning ──────────────────────────────────────────────────────
+    "torch>=2.2.0",
+    "torchaudio>=2.2.0",
+    "torchvision>=0.17.0",
+    # ── Audio processing ───────────────────────────────────────────────────
+    "soundfile>=0.12.1",          # fast OGG/WAV I/O (prepare.py: sf.read / sf.info)
+    "librosa>=0.10.1",            # advanced audio ops (optional but provides cffi backend)
+    "cffi>=1.15.0",               # soundfile C backend
+    # ── Data / ML ──────────────────────────────────────────────────────────
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scikit-learn>=1.4.0",        # MultiLabelBinarizer, roc_auc_score, StratifiedGroupKFold
+    # ── Kaggle ─────────────────────────────────────────────────────────────
+    "kaggle",                      # provides `kaggle` CLI — called via subprocess for download
+    # ── Utilities ──────────────────────────────────────────────────────────
+    "tqdm>=4.66.0",               # progress bars
+    "matplotlib>=3.8.0",          # plotting training curves and spectrograms
+    "Pillow>=10.0.0",             # image utilities (torchvision backend)
+    "requests>=2.31.0",           # HTTP (kaggle SDK transitive dep)
+    "kagglehub>=1.0.0",
+]
+
+[project.optional-dependencies]
+# Install with: uv sync --extra dev
+dev = [
+    "ipykernel>=6.29.0",          # Jupyter kernel for analysis notebooks
+    "ipywidgets>=8.1.0",          # interactive widgets in notebooks
+    "seaborn>=0.13.0",            # nicer plots
+    "torchinfo>=1.8.0",           # model.summary() utility
+]
+
+# ── uv configuration ─────────────────────────────────────────────────────────
+[tool.uv]
+# This is a scripts-only project (prepare.py / train.py) — nothing to build or
+# install as a package. Setting package = false prevents uv from trying to build
+# the project itself and only installs the listed dependencies.
+package = false
+
+# Uncomment ONE block below to use a platform-specific PyTorch wheel index.
+# Default (no extra index) pulls the standard CPU wheel from PyPI.
+
+# CUDA 12.1:
+# extra-index-url = ["https://download.pytorch.org/whl/cu121"]
+
+# CUDA 12.4:
+# extra-index-url = ["https://download.pytorch.org/whl/cu124"]
+
+# CPU-only (smaller download, no GPU):
+# extra-index-url = ["https://download.pytorch.org/whl/cpu"]
+
+# MPS (Apple Silicon) — standard PyPI torch works, no extra index needed.
